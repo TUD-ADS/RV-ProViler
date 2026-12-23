@@ -13,7 +13,7 @@ int main()
 
     // Kernel unrolled
 
-    size_t vlmax = __riscv_vsetvlmax_e8m1();
+    size_t vlmax = __riscv_vsetvlmax_e16m1();
 
     for (int f = 0; f < CONV_FEAT_SIZE; ++f) 
     {
@@ -39,7 +39,7 @@ int main()
                     vint16m1_t vec_b = __riscv_vle16_v_i16m1(ptr_b, vl);
                     
                     // Perform element-wise multiplication and accumulation
-                    vec_sum = __riscv_vmacc_vv_i16m1(vec_sum, vec_a, vec_b, vl);
+                    vec_sum = __riscv_vmacc_vv_i16m1_tu(vec_sum, vec_a, vec_b, vl);
                 }
                 
                 // Perform reduction to compute the sum across the vector elements
